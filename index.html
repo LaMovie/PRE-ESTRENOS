@@ -140,7 +140,7 @@ box-shadow:
 <body> 
 <center>
   <div class="video-player">
-    <iframe id="Pantalla" src="https://www.youtube.com/watch?v=0YoqxaZC1Ns" style="width: 100%; aspect-ratio:16/9" frameborder="0" allowfullscreen="true" allow="encrypted-media" allow="autoplay" name="WILLOW"></iframe>
+    <iframe id="Pantalla" src="https://www.dropbox.com/scl/fi/607l0in9akt87gtwtvv3j/AVENGERS-DOOMSDAY-TRAILER.mp4?rlkey=lr9snk5jinpa54vaa19s0yrx8&st=a7p9542u&dl=0" style="width: 100%; aspect-ratio:16/9" frameborder="0" allowfullscreen="true" allow="encrypted-media" allow="autoplay" name="WILLOW"></iframe>
   <p id="Leyenda">PRE-ESTRENOS</p>
   
          <ul id="List">          
@@ -152,7 +152,7 @@ box-shadow:
   
   <li><a href="https://www.dropbox.com/scl/fi/47749g9zepwmjpefwl0wv/STREET-FIGHTER-Copy.mp4?rlkey=gq0lhvqq7o1bohm5m5h7mjc4b&st=flotfyvx&dl=0">STREET FIGHTER</a></li>
   
-  <li><a href="https://www.youtube.com/watch?v=lAr_uspgHm8">DOOMSDAY🔴</a></li>
+  <li><a id="Timer" href="https://www.dropbox.com/scl/fi/607l0in9akt87gtwtvv3j/AVENGERS-DOOMSDAY-TRAILER.mp4?rlkey=lr9snk5jinpa54vaa19s0yrx8&st=a7p9542u&dl=0">DOOMSDAY🔴</a></li>
   
   
   <button id="B">➕ Más ➕</button> 
@@ -200,8 +200,8 @@ List.querySelectorAll('li').forEach(li => {
    
      var src = Pantalla.getAttribute('src');
 
-  if (src.includes('youtube')) {
-    var S = src.replace('youtube', 'yout-ube');
+  if (src) {
+    var S = src.replace('youtube', 'yout-ube').replace('www.dropbox', 'dl.dropboxusercontent');
     Pantalla.setAttribute('src', S);
   }
 </script>    
@@ -260,7 +260,7 @@ window.addEventListener('DOMContentLoaded', () => {
     
   // Establece la fecha y hora del evento (año, mes-1, día, hora-3, minuto-18, segundo)
 
-var eventDate = new Date(2026, 10, 18, 00, 00, ).getTime(); 
+var eventDate = new Date(2026, 11, 18, 00, 00, ).getTime(); 
  
   // Actualiza la cuenta regresiva cada segundo 
 
@@ -285,9 +285,15 @@ var countdownInterval = setInterval(() => {
     if (timeRemaining < 0) {
         clearInterval(countdownInterval);
   Timer.textContent = T;
-      Timer.href = '';
+      Timer.href = 'https://latino.solo-latino.com/es/detail/movie/qP6N54s5QRhKTkguI9MRI-Avengers-Doomsday';
     }
 }, 1000);
 </script>                    
 </body>
 </html>
+
+
+ <!-- https://www.youtube.com/watch?v=0YoqxaZC1Ns --> 
+ 
+ 
+ 
