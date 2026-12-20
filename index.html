@@ -31,7 +31,6 @@ body {
       background-position: center;
       border-radius: 10px;
       height: 250px;
-      filter: saturate(200%) contrast(110%) brightness(1.1);
     }  
 .video-player {
       max-width: 640px;
@@ -130,6 +129,9 @@ box-shadow:
     border-radius: 20px;
     background: linear-gradient(to right, black, orange, red, black);
 }
+.FILTRO {
+    filter: saturate(200%) contrast(110%) brightness(1.1);
+}
 
 @media (min-width: 500px) {
     #FULL {
@@ -145,7 +147,7 @@ box-shadow:
   <p id="Leyenda">PRE-ESTRENOS</p>
   
          <ul id="List">          
-  <li><a id="Timer" href="https://www.dropbox.com/scl/fi/bxh7o2uapnpayr8fa66st/AVENGERS-DOOMSDAY-2026.mp4?rlkey=hzzqft6uqzsw0olckunimn9d3&st=o8ok02jw&dl=0">DOOMSDAY</a></li>
+  <li><a href="https://www.dropbox.com/scl/fi/bxh7o2uapnpayr8fa66st/AVENGERS-DOOMSDAY-2026.mp4?rlkey=hzzqft6uqzsw0olckunimn9d3&st=o8ok02jw&dl=0">DOOMSDAY</a></li>
   
   <li><a href="https://www.dropbox.com/scl/fi/gl3lxycv5azrsz43vpkco/GODZILLA-MINUS-ZERO-Copy.mp4?rlkey=19xg5i575lin2gazo91ir6uve&st=2e1mxe0t&dl=0">GODZILLA MINUS CERO</a></li>   
   
@@ -176,6 +178,7 @@ box-shadow:
         const elemento = targetLink.parentElement; 
         
       Pantalla.src = ENLACE;
+      Pantalla.classList.add('FILTRO');
         
         Leyenda.textContent = targetLink.textContent;
         
