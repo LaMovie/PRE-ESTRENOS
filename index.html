@@ -151,7 +151,9 @@ box-shadow:
   
   <li><a href="https://www.dropbox.com/scl/fi/gl3lxycv5azrsz43vpkco/GODZILLA-MINUS-ZERO-Copy.mp4?rlkey=19xg5i575lin2gazo91ir6uve&st=2e1mxe0t&dl=0">GODZILLA MINUS CERO</a></li>   
   
-  <li><a href="https://www.dropbox.com/scl/fi/5x0jqvoos41k9mgqcdn5x/Signal-One-Copy.mp4?rlkey=k1d7tiyg6sfkvbhe6wlm9tei1&st=umhhuse7&dl=0">SIGNAL ONE</a></li>
+  <li><a href="https://latino.solo-latino.com/es/detail/movie/ANM5QDEZMiuKRvz0jGohJ-TEKENCHU-THE-RITE-OF-THE-NAHUALES">EL RITUAL DEL NAHUAL</a></li>
+  
+  <li><a href="https://latino.solo-latino.com/es/detail/movie/mS3BNzq7yQ75tc6qxQvj2-Signal-One">SIGNAL ONE</a></li>
   
   <button id="B">➕ Más ➕</button> 
    
@@ -167,18 +169,25 @@ box-shadow:
   
 <script>
   List.onclick = (event) => {
+ 
+ Pantalla.classList.add('FILTRO');
       
-      const targetLink = event.target.closest('a');
+      var targetLink = event.target.closest('a');
       
       if (targetLink) {
      event.preventDefault(); 
         
-   const ENLACE = targetLink.href.replace('www.dropbox.com', 'dl.dropboxusercontent.com').replace('youtube', 'yout-ube');
+ var urlOriginal = targetLink.href;
+ 
+   var ENLACE = urlOriginal.replace('www.dropbox.com', 'dl.dropboxusercontent.com').replace('youtube', 'yout-ube');
         
-        const elemento = targetLink.parentElement; 
+        var elemento = targetLink.parentElement; 
         
+        if (urlOriginal.includes('solo-latino')) {
+      Pantalla.src = 'm3u8player.html?src=' + encodeURIComponent(urlOriginal);
+        } else {
       Pantalla.src = ENLACE;
-      Pantalla.classList.add('FILTRO');
+        }
         
         Leyenda.textContent = targetLink.textContent;
         
@@ -186,10 +195,6 @@ List.querySelectorAll('li').forEach(li => {
             li.classList.remove('Active');
         });
              elemento.classList.add('Active');
-             
-        if (ENLACE.includes('latino.solo')) {
-      window.location.href = ENLACE;
-        }     
       }
     };   
     
@@ -255,11 +260,11 @@ window.addEventListener('DOMContentLoaded', () => {
 
    <!-- TIMER ESTRENOS -->
 <script>
- /*   var T = Timer.textContent.replace('🔴', '');
+  /*  var T = Timer.textContent.replace('🔴', '');
     
-  // Establece la fecha y hora del evento (año, mes-1, día, hora-3, minuto-18, segundo)
+  // Establece la fecha y hora del evento (año, mes-1, día, hora, minuto, segundo)
 
-var eventDate = new Date(2026, 11, 18, 00, 00, ).getTime(); 
+var eventDate = new Date(2026, 11, 18, 0, 0, 0).getTime(); 
  
   // Actualiza la cuenta regresiva cada segundo 
 
@@ -275,7 +280,7 @@ var countdownInterval = setInterval(() => {
     var seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
 
 
-    // Muestra la cuenta regresiva en el elemento con id "Timer".
+    // Muestra la cuenta regresiva en el elemento con id "timer".
     
     Timer.innerHTML = `${T}🔴 ${days}d ${hours}h ${minutes}m ${seconds}s`;
 
@@ -284,15 +289,14 @@ var countdownInterval = setInterval(() => {
     if (timeRemaining < 0) {
         clearInterval(countdownInterval);
   Timer.textContent = T;
-      Timer.href = 'https://www.dropbox.com/scl/fi/bxh7o2uapnpayr8fa66st/AVENGERS-DOOMSDAY-2026.mp4?rlkey=hzzqft6uqzsw0olckunimn9d3&st=o8ok02jw&dl=0';
+      Timer.href = 'https://latino.solo-latino.com/es/detail/movie/mjwWXDhGBezeRxjnl743j-Avengers-Doomsday';
     }
-}, 1000); */
+}, 1000);  */
 </script>                    
 </body>
 </html>
 
-
  <!-- https://www.youtube.com/watch?v=0YoqxaZC1Ns --> 
  
- 
- 
+
+
