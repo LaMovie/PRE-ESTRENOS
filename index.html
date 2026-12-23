@@ -210,6 +210,15 @@ List.querySelectorAll('li').forEach(li => {
     var S = src.replace('youtube', 'yout-ube').replace('www.dropbox', 'dl.dropboxusercontent');
     Pantalla.setAttribute('src', S);
   }
+
+  
+   fetch('MAS.html').then(r => r.text()).then(t => {
+  var CH = eval('(' + t.match(/var CH = (\[[\s\S]*?\]);/)[1] + ')');
+  var items = CH[Math.floor(Math.random() * CH.length)];
+  
+  Pantalla.src = items.url.replace('youtube', 'yout-ube');
+  Leyenda.textContent = items.name;
+});
 </script>    
 
      <!-- FULL SCREEN -->
