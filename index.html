@@ -210,15 +210,6 @@ List.querySelectorAll('li').forEach(li => {
     var S = src.replace('youtube', 'yout-ube').replace('www.dropbox', 'dl.dropboxusercontent');
     Pantalla.setAttribute('src', S);
   }
-
-  
-   fetch('MAS.html').then(r => r.text()).then(t => {
-  var CH = eval('(' + t.match(/var CH = (\[[\s\S]*?\]);/)[1] + ')');
-  var items = CH[Math.floor(Math.random() * CH.length)];
-  
-  Pantalla.src = items.url.replace('youtube', 'yout-ube');
-  Leyenda.textContent = items.name;
-});
 </script>    
 
      <!-- FULL SCREEN -->
@@ -254,20 +245,27 @@ document.addEventListener('fullscreenchange', function() {
        <!-- texto -->
 <script>
 window.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-           var textCapt = params.get('texto');
-  
-        if (textCapt) {
-     var enlaces = document.querySelectorAll('#List li a');     
-    
+  var params = new URLSearchParams(window.location.search);
+  var textCapt = params.get('texto');
+
+  if (textCapt) {
+    var enlaces = document.querySelectorAll('#List li a');
     enlaces.forEach(a => {
-        if (a.textContent.trim().toLowerCase() === textCapt.trim().toLowerCase()) {
-        a.click(); 
+      if (a.textContent.trim().toLowerCase() === textCapt.trim().toLowerCase()) {
+        a.click();
       }
     });
+    return;
   }
+
+  fetch('MAS.html').then(r => r.text()).then(t => {
+    var CH = eval('(' + t.match(/var CH = (\[[\s\S]*?\]);/)[1] + ')');
+    var items = CH[Math.floor(Math.random() * CH.length)];
+    Pantalla.src = items.url.replace('youtube', 'yout-ube');
+    Leyenda.textContent = items.name;
+  });
 });
-</script>   
+</script> 
 
    <!-- TIMER ESTRENOS -->
 <script>
